@@ -8,27 +8,15 @@ namespace PAW.TaskApi.Context;
 
 public partial class ProductDbContext : DbContext
 {
-    public ProductDbContext()
-    {
-    }
-
     public ProductDbContext(DbContextOptions<ProductDbContext> options)
         : base(options)
     {
     }
-
     public virtual DbSet<Category> Categories { get; set; }
-
     public virtual DbSet<Inventory> Inventories { get; set; }
-
     public virtual DbSet<Product> Products { get; set; }
-
     public virtual DbSet<Supplier> Suppliers { get; set; }
-
     public virtual DbSet<Tsk> Tasks { get; set; }
-
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        => optionsBuilder.UseSqlServer("Server=KokarPCDesk13;Database=ProductDB;Trusted_Connection=True;TrustServerCertificate=True;");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
